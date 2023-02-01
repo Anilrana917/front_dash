@@ -1,6 +1,12 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+import Home from '../views/Home.vue'
+import About from '../views/About.vue'
+import Post from '../views/Post.vue'
+import AddPost from '../views/AddPost.vue'
+import EditPost from '../views/EditPost.vue'
+
+
 
 Vue.use(VueRouter)
 
@@ -8,15 +14,27 @@ const routes = [
   {
     path: '/',
     name: 'home',
-    component: HomeView
+    component: Home
+  },
+  {
+    path: '/add-post',
+    name: 'add-post',
+    component: AddPost,
   },
   {
     path: '/about',
     name: 'about',
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
+    component: About
+  },
+  {
+    path: '/post/:id',
+    name: 'post',
+    component: Post
+  },
+  {
+    path: '/edit-post/:id',
+    name: 'edit-post',
+    component: EditPost
   }
 ]
 
