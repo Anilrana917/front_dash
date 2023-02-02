@@ -36,7 +36,6 @@ export default {
     data(){
         return{
             post: {},
-            deleteStatus: ''
         }
     },
     async created(){
@@ -46,7 +45,9 @@ export default {
     methods: {
         async removePost(id){
             const response = await API.deletePost(id);
-            response.status = this.deleteStatus;
+            if (response.status == 200) {
+                this.$router.push('/') 
+            }
             return response;
         }
     }
