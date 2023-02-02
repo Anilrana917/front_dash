@@ -56,7 +56,6 @@ export default {
 
 <style>
 .v-image.v-responsive.theme--light{
-    height: 500px !important;
     width: 100% !important;
 }
 </style>

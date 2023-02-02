@@ -5,7 +5,7 @@
       <v-list-item>
         <v-list-item-content>
           <v-list-item-title> <h3>Blogger_Point</h3> </v-list-item-title>
-          <v-list-item-subtitle> <p>MEVN Stack App</p> </v-list-item-subtitle>
+          <v-list-item-subtitle> <p class="pt-2">MEVN Stack App</p> </v-list-item-subtitle>
         </v-list-item-content>
       </v-list-item>
       <v-divider></v-divider>
@@ -24,9 +24,30 @@
     </v-navigation-drawer>
 
     <v-app-bar app>
-      <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
+      <div class="menu-left">
+        <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
 
-      <v-toolbar-title>Application</v-toolbar-title>
+        <v-toolbar-title>Application</v-toolbar-title>
+      </div>
+        <div class="theme-toggler">
+          <v-tooltip v-if="!$vuetify.theme.dark" bottom>
+            <template v-slot:activator="{ on }">
+              <v-btn v-on="on" color="info" small fab @click="darkMode">
+                <v-icon class="mr-1">mdi-moon-waxing-crescent</v-icon>
+              </v-btn>
+            </template>
+            <span>Dark Mode On</span>
+          </v-tooltip>
+
+          <v-tooltip v-else bottom>
+            <template v-slot:activator="{ on }">
+              <v-btn v-on="on" color="info" small fab @click="darkMode">
+                <v-icon color="yellow">mdi-white-balance-sunny</v-icon>
+              </v-btn>
+            </template>
+            <span>Dark Mode Off</span>
+          </v-tooltip>
+        </div>
     </v-app-bar>
 
     <v-main>
@@ -45,5 +66,20 @@ export default {
       { title: 'About', icon: 'mdi-help-box', link: '/about' },
     ], 
   }),
+  methods: {
+    darkMode() {
+      this.$vuetify.theme.dark = !this.$vuetify.theme.dark;
+    }
+  }
 };
 </script>
+
+<style>
+.menu-left{
+  display: flex;
+  align-items: center;
+}
+.v-toolbar__content, .v-toolbar__extension{
+  justify-content: space-between;
+}
+</style>
