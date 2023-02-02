@@ -14,7 +14,7 @@
                         <v-text-field label="Category" prepend-icon="mdi-view-list" :rules="rules" v-model="post.category"></v-text-field>
                         <v-textarea label="Content" prepend-icon="mdi-note-plus" :rules="rules" v-model="post.content"></v-textarea>
                         <v-file-input label="Select Image" show-size counter multiple @change="selectFile"></v-file-input>
-                        <v-img :src="`https://blogger-point.onrender.com/${post.image}`" width="120px"></v-img>
+                        <v-img :src="`https://blogger-point.onrender.com/${post.image}`" width="50% !important"></v-img>
                         <v-btn type="submit" class="mt-3" color="success">Update Post</v-btn>
                     </v-form>
                 </v-card>

@@ -54,3 +54,17 @@
   </v-col>
   </div>
 </template>
+
+<style>
+  @media screen and (max-width: 767px) {
+    .v-application .d-flex {
+      padding: 0 5%;
+      text-align: justify;
+    }
+    .about .v-application .pl-3 {
+      padding-left: 20px !important;
+      padding-bottom: 20px;
+      
+    }
+  }
+</style>

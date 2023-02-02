@@ -66,11 +66,17 @@ export default {
       { title: 'About', icon: 'mdi-help-box', link: '/about' },
     ], 
   }),
+  
+  mounted(){},
+
+ 
+
   methods: {
     darkMode() {
       this.$vuetify.theme.dark = !this.$vuetify.theme.dark;
-    }
-  }
+    },
+    
+  },
 };
 </script>
 
@@ -81,5 +87,12 @@ export default {
 }
 .v-toolbar__content, .v-toolbar__extension{
   justify-content: space-between;
+}
+.v-btn--fab.v-size--small {
+    height: 30px;
+    width: 30px;
+}
+.v-btn--icon.v-size--small .v-icon, .v-btn--fab.v-size--small .v-icon {
+    font-size: 20px;
 }
 </style>
