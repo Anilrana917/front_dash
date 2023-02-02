@@ -3,7 +3,7 @@
         <v-row no-gutters>
             <v-col sm="10" class="pa-4 mx-auto">
                 <v-card class="pa-2">
-                    <v-img :src="`http://localhost:5000/${post.image}`" width="100%"></v-img>
+                    <v-img :src="`https://blogger-point.onrender.com/${post.image}`" width="100%"></v-img>
                     <v-card-action class="pb-0">
                         <v-row class="mt-1 mx-1">
                             <v-col sm="2">
@@ -36,6 +36,7 @@ export default {
     data(){
         return{
             post: {},
+            deleteStatus: ''
         }
     },
     async created(){
@@ -43,9 +44,10 @@ export default {
         this.post = response;
     },
     methods: {
-         removePost(id){
-            const response =  API.deletePost(id);
-            // this.router.push({ name: 'home', params: {message: response.message}})
+        async removePost(id){
+            const response = await API.deletePost(id);
+            response.status = this.deleteStatus;
+            return response;
         }
     }
 }

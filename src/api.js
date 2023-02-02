@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const url = 'http://localhost:5000/api/post';
+// const url = 'http://localhost:5000/api/post';
+const url = 'https://blogger-point.onrender.com/api/post';
 
 export default class API{
     // to get all posts from the server
@@ -31,6 +32,6 @@ export default class API{
     // to delete the post from database
     static async deletePost(id){
         const res = await axios.delete(`${url}/${id}`);
-        return res.data
+        return res;
     }
 }

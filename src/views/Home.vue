@@ -3,7 +3,7 @@
     <v-row no-gutters>
       <v-col sm="4" class="pa-3" v-for="post in posts" :key="post._id">
         <v-card class="pa-1" :to="{ name: 'post', params: { id: post._id}}">
-          <v-img :src="`http://localhost:5000/${post.image}`" height="300px"></v-img>
+          <v-img :src="`https://blogger-point.onrender.com/${post.image}`" height="300px"></v-img>
           <v-btn class="ml-4 mt-3" small outlined color="indigo">
             {{ post.category }}
           </v-btn>
